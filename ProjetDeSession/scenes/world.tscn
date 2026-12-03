@@ -1,9 +1,10 @@
 [gd_scene format=4 uid="uid://ch2rxm5h55cdt"]
 
-[ext_resource type="Script" uid="uid://bxw8y1d8276oc" path="res://Scenes/world.gd" id="1_8j60k"]
+[ext_resource type="Script" uid="uid://bxw8y1d8276oc" path="res://scripts/world.gd" id="1_8j60k"]
 [ext_resource type="PackedScene" uid="uid://d4gk6wksk2b8v" path="res://scenes/player.tscn" id="2_5a7ea"]
 [ext_resource type="TileSet" uid="uid://bag02ybqwxbto" path="res://assets/TileSetComplete/Layer_1.tres" id="2_fo5ed"]
 [ext_resource type="PackedScene" uid="uid://b1d3oa66xs336" path="res://scenes/menu/pause_menu.tscn" id="4_fo5ed"]
+[ext_resource type="PackedScene" uid="uid://d0rkkyuql5r42" path="res://scenes/game_over.tscn" id="5_fo5ed"]
 
 [node name="World" type="Node2D" unique_id=1522567871]
 script = ExtResource("1_8j60k")
@@ -21,3 +22,6 @@ tile_set = ExtResource("2_fo5ed")
 [node name="Player" parent="." unique_id=17720020 instance=ExtResource("2_5a7ea")]
 
 [node name="PauseMenu" parent="." unique_id=1208205452 instance=ExtResource("4_fo5ed")]
+
+[node name="GameOver" parent="." unique_id=842591383 instance=ExtResource("5_fo5ed")]
+unique_name_in_owner = true
