@@ -95,7 +95,6 @@ tracks/0/keys = {
 [sub_resource type="Animation" id="Animation_qhqgy"]
 resource_name = "death"
 length = 0.6
-loop_mode = 1
 step = 0.075
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -294,10 +293,15 @@ _data = {
 states/StateMachine/node = SubResource("AnimationNodeStateMachine_a8ls1")
 states/StateMachine/position = Vector2(433, 130)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vo2e6"]
+
 [node name="Player" type="CharacterBody2D" unique_id=17720020]
 position = Vector2(-9, -9)
 script = ExtResource("1_g2els")
-stats_resource = ExtResource("2_y4r1p")
+stats = ExtResource("2_y4r1p")
+max_speed = null
+acceleration = null
+facing_right = null
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1453035482]
 unique_name_in_owner = true
@@ -324,7 +328,7 @@ shape = SubResource("RectangleShape2D_n72wn")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=394457881]
 position = Vector2(9, 9)
-zoom = Vector2(5, 5)
+zoom = Vector2(2, 2)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=73341089]
 unique_name_in_owner = true
@@ -352,3 +356,8 @@ script = ExtResource("9_ur7pv")
 
 [node name="attack" type="Node" parent="StateMachine" unique_id=1174656665]
 script = ExtResource("9_y4r1p")
+
+[node name="attackHitbox" type="Area2D" parent="." unique_id=1014495565]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="attackHitbox" unique_id=797558215]
+shape = SubResource("RectangleShape2D_vo2e6")

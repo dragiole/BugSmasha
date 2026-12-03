@@ -1,45 +1,88 @@
 extends CharacterBody2D
 
-# On exporte la ressource
-@export var stats: Stats
+@export var stats: Stats 
+@export var xp_reward: float = 50.0
+@export var attack_range := 40.0 
+@export var attack_cooldown := 1.5 
+
+var target : CharacterBody2D = null
+var is_dead := false
+
+@onready var sprite: Sprite2D = $Sprite2D
+@onready var anim_player: AnimationPlayer = $AnimationPlayer
+@onready var state_machine = $StateMachine
+@onready var detection_area: Area2D = $DetectionArea
+@onready var attack_hitbox: Area2D = $AttackHitbox
+@onready var hitbox_shape: CollisionShape2D = $AttackHitbox/CollisionShape2D
 
 func _ready() -> void:
-	# On initialise les stats au démarrage
-	stats.init_stats()
-	
-	# On connecte les signaux de la ressource au script du Player
-	stats.health_changed.connect(_on_health_changed)
-	stats.died.connect(_on_died)
+	if stats:
+		stats = stats.duplicate()
+		stats.init_stats()
+		stats.current_health = stats.max_health
+		stats.died.connect(_on_stats_died)
+	else:
+		push_error("ERREUR : Pas de ressource Stats !")
+		
+	if detection_area:
+		detection_area.body_entered.connect(_on_detection_area_body_entered)
+		detection_area.body_exited.connect(_on_detection_area_body_exited)
+		
+	if attack_hitbox:
+		attack_hitbox.body_entered.connect(_on_attack_hitbox_body_entered)
+		hitbox_shape.set_deferred("disabled", true) # Hitbox éteinte par défaut
 
 func _physics_process(delta: float) -> void:
+	if is_dead: return 
+	
+	# Plus de gravité pour éviter que l'ennemi ne s'écrase au sol en isométrique
 	move_and_slide()
+
+func get_animation_player() -> AnimationPlayer:
+	return anim_player
+
+# --- DÉTECTION DU JOUEUR ---
+func _on_detection_area_body_entered(body: Node2D) -> void:
+	print("Zone : ", body.name, " | dans Player ? ", body.is_in_group("Player"))
+	if body.is_in_group("Player"):
+		target = body
+
+func _on_detection_area_body_exited(body: Node2D) -> void:
+	if body == target:
+		target = null
+
+# --- COMBAT ---
+func set_hitbox_active(active: bool) -> void:
+	hitbox_shape.set_deferred("disabled", not active)
+
+func _on_attack_hitbox_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Player") and body.has_method("take_damage"):
+		var final_dmg = stats.attack_dmg
+		if randf() <= stats.crit_chance:
+			final_dmg *= stats.crit_dmg
+		body.stats.take_damage(final_dmg)
+
+func take_damage(amount: float, attacker_stats: Stats) -> void:
+	if not stats or stats.current_health <= 0: return
 	
-	# Régénération des PV gérée par le Player
-	if stats.current_health > 0 and stats.current_health < stats.max_health:
-		stats.current_health = min(stats.current_health + stats.regen * delta, stats.max_health)
-		# On prévient l'UI (mais pas besoin de recalculer la mort ici)
-		if Engine.get_physics_frames() % 10 == 0: # On update l'UI toutes les 10 frames
-			stats.emit_signal("health_changed", stats.current_health, stats.max_health)
+	stats.take_damage(amount)
+	sprite.modulate = Color.RED
+	await get_tree().create_timer(0.1).timeout
+	if is_instance_valid(sprite):
+		sprite.modulate = Color.WHITE
 
-func _on_health_changed(current: float, max_hp: float) -> void:
-	# Mettre à jour votre barre de vie UI ici
-	pass
-
-func _on_died() -> void:
-	# Transition vers l'état Death
-	var sm = $StateMachine
-	sm.current_state.exit()
-	var death_state = sm.states.get("death")
-	death_state.enter()
-	sm.current_state = death_state
-
-# Fonction appelée par l'attaque
-func deal_damage_to(enemy: Node2D) -> void:
-	var final_dmg = stats.attack_dmg
-	var is_crit = randf() <= stats.crit_chance
+# --- MORT ---
+func _on_stats_died() -> void:
+	print("SIGNAL DIED REÇU ! L'ennemi est mort.")
+	var player = get_tree().get_first_node_in_group("Player")
+	if player and player.stats:
+		player.stats.add_xp(xp_reward)
 	
-	if is_crit:
-		final_dmg *= stats.crit_dmg
-		
-	if enemy.has_method("take_damage"):
-		enemy.take_damage(final_dmg, stats) # On passe la ressource au monstre
+	if state_machine and state_machine.current_state:
+		state_machine.current_state.exit()
+		var death_state = state_machine.states.get("dead")
+		if death_state:
+			death_state.enter()
+			state_machine.current_state = death_state
+		else:
+			queue_free()

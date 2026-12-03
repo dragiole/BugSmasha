@@ -1,36 +1,48 @@
-extends CharacterBody2D
+extends Node
 
-@export var speed := 50.0
-@export var gravity := 980.0
+@export var initial_state : BaseState
+@export var actor : CharacterBody2D # Glissez le nœud "Ennemy" ici
 
-var direction := Vector2.ZERO # Direction actuelle du mouvement
-var target : CharacterBody2D = null # Le joueur (si détecté)
-var facing_right := true # Pour gérer le flip_h
+var current_state : BaseState
+var states : Dictionary = {}
 
-signal died
-
-@onready var sprite: Sprite2D = $Sprite2D
-@onready var anim_player: AnimationPlayer = $AnimationPlayer
+func _ready() -> void:
+	print("--- INITIALISATION STATE MACHINE ---")
+	
+	if not actor:
+		push_error("ERREUR : La case 'Actor' est vide dans l'Inspecteur de la StateMachine !")
+		return
+	
+	# Attendre que l'ennemi ait initialisé ses variables @onready
+	if not actor.is_node_ready():
+		await actor.ready
+	
+	for child in get_children():
+		if child is BaseState:
+			print("État trouvé et enregistré : ", child.name)
+			states[child.name.to_lower()] = child
+			child.Transitioned.connect(on_child_transition)
+			if "player" in child:
+				child.player = actor
+				
+	if initial_state:
+		print("Démarrage de l'état initial : ", initial_state.name)
+		current_state = initial_state
+		current_state.enter()
+	else:
+		push_error("ERREUR CRITIQUE : Aucun 'Initial State' n'est assigné dans l'Inspecteur !")
 
 func _physics_process(delta: float) -> void:
-	# Appliquer la gravité
-	if not is_on_floor():
-		velocity.y += gravity * delta
-		
-	# C'est la StateMachine qui va appeler move_and_slide() via ses états
-	move_and_slide()
+	if current_state:
+		current_state.update(delta)
+		current_state.physics_update(delta)
 
-func get_animation_player() -> AnimationPlayer:
-	return anim_player
-
-func die() -> void:
-	died.emit()
-
-# Optionnel : Fonction pour détecter le joueur via une Area2D
-func _on_detection_area_body_entered(body: Node2D) -> void:
-	if body.name == "Player":
-		target = body
-
-func _on_detection_area_body_exited(body: Node2D) -> void:
-	if body == target:
-		target = null
+func on_child_transition(state, new_state_name):
+	print("Transition : ", state.name, " -> ", new_state_name, " | trouvé ? ", states.has(new_state_name.to_lower()))
+	# ... le reste ne change pas
+	if state != current_state: return
+	var new_state = states.get(new_state_name.to_lower())
+	if !new_state: return
+	if current_state: current_state.exit()
+	new_state.enter()
+	current_state = new_state

@@ -24,3 +24,12 @@ res://scripts/ennemy_move.gd
 res://scripts/ennemy_idle.gd
 res://scripts/attack.gd
 res://scripts/ennemy.gd
+res://scripts/ennemy_attack.gd
+res://Scenes/ennemy_spawner.gd
+res://scripts/ennemy_state_machine.gd
+res://Ressources/PlayerStats.tres
+res://Ressources/Ennemy_stats.tres
+res://scripts/ennemy_wander.gd
+res://scenes/GameOver.tscn
+res://scripts/game_over.gd
+res://scenes/menu/MainMenu.tscn

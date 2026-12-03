@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cn0xlav3s07uy"]
+
+[ext_resource type="Script" uid="uid://d2duplr534qux" path="res://scripts/game_over.gd" id="1_qae0b"]
+[ext_resource type="AudioStream" uid="uid://c0vdemjitgn1i" path="res://audio/sfx/178876__rocotilos__game-over-evil.wav" id="2_vuicl"]
+
+[node name="GameOver" type="CanvasLayer" unique_id=1529241712]
+script = ExtResource("1_qae0b")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=231084296]
+stream = ExtResource("2_vuicl")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1940337776]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.94915515, 0.2582961, 0.26871675, 1)
+
+[node name="PanelContainer" type="PanelContainer" parent="ColorRect" unique_id=872225401]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -199.0
+offset_top = -187.0
+offset_right = 272.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/PanelContainer" unique_id=332752948]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ColorRect/PanelContainer/VBoxContainer" unique_id=269289579]
+layout_mode = 2
+theme_override_font_sizes/font_size = 31
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="ColorRect/PanelContainer/VBoxContainer" unique_id=1689044606]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Return"

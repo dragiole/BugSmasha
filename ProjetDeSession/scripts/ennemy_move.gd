@@ -1,48 +1,39 @@
 class_name EnemyMove
 extends BaseState
 
-@export var player : CharacterBody2D
-var anim_player : AnimationPlayer
-var current_anim := ""
+@export var player : CharacterBody2D # l'ennemi (rempli par la StateMachine)
+@export var move_speed := 50.0
 
 func enter() -> void:
-	if not anim_player:
-		anim_player = player.get_animation_player()
+	print("L'ennemi poursuit le joueur")
 
-func update(delta : float) -> void:
-	if player.target != null:
-		# Se diriger vers le joueur
-		player.direction = (player.target.global_position - player.global_position).normalized()
-	else:
-		# Si le joueur est perdu, retour en Idle
-		Transitioned.emit(self, "idle")
+func update(_delta : float) -> void:
+	if not is_instance_valid(player.target):
+		Transitioned.emit(self, "wander")
 		return
-		
-	# Appliquer la vitesse horizontale
-	player.velocity.x = player.direction.x * player.speed
 
-func physics_update(delta : float) -> void:
-	if not anim_player: return
+	if player.global_position.distance_to(player.target.global_position) <= player.attack_range:
+		Transitioned.emit(self, "attack")
 
-	var target_anim := "moveDown"
+func physics_update(_delta : float) -> void:
+	if not is_instance_valid(player.target):
+		return
 
-	# Gestion des animations directionnelles
-	if abs(player.direction.x) > abs(player.direction.y):
-		target_anim = "moveLateral"
-		player.sprite.flip_h = player.direction.x > 0
-	elif player.direction.y > 0:
-		target_anim = "moveDown"
+	var direction := player.global_position.direction_to(player.target.global_position)
+	player.velocity = direction * move_speed
+
+	var anim := "moveDown"
+	if abs(direction.x) > abs(direction.y):
+		anim = "moveLateral"
+		player.sprite.flip_h = direction.x > 0
+	else:
+		anim = "moveDown" if direction.y > 0 else "moveUp"
 		player.sprite.flip_h = false
-	elif player.direction.y < 0:
-		target_anim = "moveUp"
-		player.sprite.flip_h = false
 
-	if target_anim != current_anim:
-		current_anim = target_anim
-		anim_player.play(target_anim)
+	player.get_animation_player().play(anim)
 
 func exit() -> void:
-	current_anim = ""
-
-func handle_inputs(_input_event: InputEvent) -> void:
+	player.velocity = Vector2.ZERO
+	
+func handle_inputs(input_event: InputEvent) -> void:
 	pass

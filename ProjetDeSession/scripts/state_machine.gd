@@ -22,15 +22,16 @@ func _ready() -> void:
 		player.died.connect(_on_player_died)
 
 func _process(delta: float) -> void:
+	if player and player.is_dead:
+		return
 	if current_state:
 		current_state.update(delta)
 
 func _physics_process(delta: float) -> void:
+	if player and player.is_dead:
+		return
 	if current_state:
-		print("État actuel : ", current_state.name) # <--- TEST
 		current_state.physics_update(delta)
-	else:
-		print("ERREUR : current_state est null !")
 
 func on_child_transition(state, new_state_name):
 	if state != current_state:
