@@ -1,6 +1,9 @@
 extends Node2D
 
 # --- CONFIGURATION ---
+@export var spawn_radius: float = 80.0 # Rayon autour de chaque point de spawn
+@export var min_spawn_radius: float = 0.0 # Distance minimale (évite de spawn pile sur le marqueur)
+@export var isometric_squash: float = 0.5 # 0.5 = zone aplatie en ellipse (vue iso), 1.0 = cercle parfait
 @export var enemy_scene: PackedScene # Glissez votre scene enemy.tscn ici dans l'Inspecteur
 @export var initial_spawn_delay: float = 2.0 # Temps avant le premier ennemi
 @export var min_spawn_time: float = 3.0 # Temps minimum entre deux ennemis
@@ -71,19 +74,27 @@ func _spawn_enemy() -> void:
 		print("Erreur : pas de points de spawn.")
 		return
 		
-	# Choix aléatoire d'un point
-	var random_point = spawn_points.pick_random()
+	# Choix aléatoire d'un point, puis d'une position aléatoire autour
+	var random_point: Marker2D = spawn_points.pick_random()
+	var spawn_pos: Vector2 = random_point.global_position + _get_random_offset()
 	
 	var enemy = enemy_scene.instantiate()
-	enemy.global_position = random_point.global_position
 	
-	if get_tree().current_scene:
-		get_tree().current_scene.add_child(enemy)
-	else:
-		add_child(enemy)
-		
+	var parent: Node = get_tree().current_scene if get_tree().current_scene else self
+	parent.add_child(enemy)
+	enemy.global_position = spawn_pos # Après add_child pour que la position globale soit correcte
+	
 	# On force l'ennemi à se poser sur le sol
 	if enemy.has_method("snap_to_floor"):
 		enemy.snap_to_floor()
 	
 	print("Ennemi spawné à la position : ", enemy.global_position)
+
+func _get_random_offset() -> Vector2:
+	var angle: float = randf() * TAU
+	# sqrt() pour une répartition uniforme dans le disque (sinon trop de spawns au centre)
+	var t: float = randf()
+	var distance: float = lerp(min_spawn_radius, spawn_radius, sqrt(t))
+	var offset := Vector2(cos(angle), sin(angle)) * distance
+	offset.y *= isometric_squash # Aplatit verticalement pour coller à la perspective iso
+	return offset

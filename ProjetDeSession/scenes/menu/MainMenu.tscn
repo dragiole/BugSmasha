@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://d2f4foj4hmscg"]
 
-[ext_resource type="Script" uid="uid://d256kh2t1odcu" path="res://scripts/main_menu.gd" id="1_2nud1"]
-[ext_resource type="Texture2D" uid="uid://dsmjrubajevt8" path="res://assets/sprites/Monsters-1.jpg" id="2_2nud1"]
-[ext_resource type="AudioStream" uid="uid://ddiiw4ou8thv5" path="res://audio/music/534195__zhr__sci-fi-music.mp3" id="3_iv2fv"]
-[ext_resource type="PackedScene" uid="uid://do3ruvuh7g8w0" path="res://scenes/menu/option_menu.tscn" id="4_iv2fv"]
+[ext_resource type="Script" uid="uid://d256kh2t1odcu" path="res://scripts/main_menu.gd" id="1_umu0q"]
+[ext_resource type="Texture2D" uid="uid://dda4f7gcsj66b" path="res://assets/sprites/mainmenu.png" id="2_c37tl"]
+[ext_resource type="AudioStream" uid="uid://ddiiw4ou8thv5" path="res://audio/music/534195__zhr__sci-fi-music.mp3" id="3_dxuum"]
+[ext_resource type="PackedScene" uid="uid://do3ruvuh7g8w0" path="res://Scenes/menu/option_menu.tscn" id="4_0gnxj"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n72wn"]
-texture = ExtResource("2_2nud1")
+texture = ExtResource("2_c37tl")
 modulate_color = Color(0.45840502, 0.45840508, 0.45840502, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n72wn"]
@@ -37,7 +37,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_2nud1")
+script = ExtResource("1_umu0q")
 
 [node name="Panel" type="Panel" parent="." unique_id=325972267]
 layout_mode = 1
@@ -82,6 +82,14 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_vo2e6")
 text = "Options"
 
+[node name="TutorialButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1812294665]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_n72wn")
+text = "Tutorial"
+
 [node name="ExitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=450881392]
 unique_name_in_owner = true
 layout_mode = 2
@@ -104,15 +112,16 @@ offset_bottom = 0.2239914
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 39
-text = "Placeholder Name"
+text = "BUG SMASHA!!!"
 horizontal_alignment = 1
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=333930559]
-stream = ExtResource("3_iv2fv")
+unique_name_in_owner = true
+stream = ExtResource("3_dxuum")
 volume_db = 2.737
 playback_type = 1
 parameters/looping = true
 
-[node name="OptionMenu" parent="." unique_id=1677159638 instance=ExtResource("4_iv2fv")]
+[node name="OptionMenu" parent="." unique_id=1677159638 instance=ExtResource("4_0gnxj")]
 visible = false
 layout_mode = 1

@@ -2,10 +2,10 @@ class_name Stats
 extends Resource
 
 # --- SIGNAUX ---
-# Attention : les ressources ne gèrent pas les signaux de manière persistante entre scènes.
-# On les connectera depuis le script du Player/Enemy.
+
 signal health_changed(current: float, max_hp: float)
 signal died
+signal xp_changed(current: float, needed: float, lvl: int)
 
 @export_group("Progression")
 @export var level: int = 1
@@ -61,6 +61,7 @@ func add_xp(amount: float) -> void:
 	while current_xp >= xp_to_next_level:
 		current_xp -= xp_to_next_level
 		_level_up()
+	emit_signal("xp_changed", current_xp, xp_to_next_level, level)
 
 func _level_up() -> void:
 	level += 1

@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_8c6kq")
 base_max_health = 10.0
-base_attack_dmg = 5.0
+base_attack_dmg = 50.0
 base_regen = 0.0
 base_crit_chance = 0.0
 metadata/_custom_type_script = "uid://dy16gkdy28bys"

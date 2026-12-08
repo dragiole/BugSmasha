@@ -1,0 +1,11 @@
+res://assets/TileSetComplete/Layer_1.tres::3b9872f11c9e4461c48f1a4a0e5ed97a::1796303981::res://.godot/exported/133200997/export-ee0d4201f2bce45cd4b686224278bbed-Layer_1.res
+res://Ressources/Ennemy_stats.tres::a04c805972effa0f3dad23ac22dbf54b::1796297919::res://.godot/exported/133200997/export-5ccaf352d0373f16cc71c9bd8c410da7-Ennemy_stats.res
+res://Ressources/PlayerStats.tres::fa286e045472c7df9fe94f4d09de3bb9::1796297919::res://.godot/exported/133200997/export-63ed2d923cc4b5a28ebdd891f90396c0-PlayerStats.res
+res://scenes/menu/MainMenu.tscn::d9bd8ab64c09ee1c8592002b9701b526::1796304698::res://.godot/exported/133200997/export-2cb804a34265c5f729caec6c5f490e51-MainMenu.scn
+res://scenes/menu/option_menu.tscn::b29cebcf24c7ec9718f3fe31bfca513f::1794002752::res://.godot/exported/133200997/export-6f4ed01973d08a1a6704ffb69f88a3a6-option_menu.scn
+res://scenes/menu/pause_menu.tscn::520bfc359056f565740bc9329b4a72f2::1794002935::res://.godot/exported/133200997/export-ecc7dc22e58a773c2d8f413035a70164-pause_menu.scn
+res://scenes/AudioManager.tscn::de9d30445304015e8b271aea109f02a5::1793279569::res://.godot/exported/133200997/export-8f10e6e58d8105c821b36d34f944fb71-AudioManager.scn
+res://scenes/ennemy.tscn::b54e7c6694010b47f6c7a29f7692f03d::1796302074::res://.godot/exported/133200997/export-1b031cf6a969c9931527e4e776849c2f-ennemy.scn
+res://scenes/GameOver.tscn::bc975a7ae4b2228bd36b0f7eeecd3a32::1796302699::res://.godot/exported/133200997/export-5e2441304cbe3362f929858a53beba09-GameOver.scn
+res://scenes/player.tscn::738db65f44a5fd11721d2f39385dcb55::1796301635::res://.godot/exported/133200997/export-234fb6894ec6226e856ab7f825500d3d-player.scn
+res://scenes/world.tscn::6de6b5a6f022e26e6b4ea816a9dd0047::1796303996::res://.godot/exported/133200997/export-6b9c1b1fd6ae6f795188dfdc89e222b0-world.scn

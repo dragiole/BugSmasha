@@ -4,6 +4,8 @@ extends CharacterBody2D
 @export var xp_reward: float = 50.0
 @export var attack_range := 40.0 
 @export var attack_cooldown := 1.5 
+@export var xp_orb_scene: PackedScene 
+@export var xp_orb_count := 3
 
 var target : CharacterBody2D = null
 var is_dead := false
@@ -25,11 +27,14 @@ func _ready() -> void:
 		push_error("ERREUR : Pas de ressource Stats !")
 		
 	if detection_area:
-		detection_area.body_entered.connect(_on_detection_area_body_entered)
-		detection_area.body_exited.connect(_on_detection_area_body_exited)
+		if not detection_area.body_entered.is_connected(_on_detection_area_body_entered):
+			detection_area.body_entered.connect(_on_detection_area_body_entered)
+		if not detection_area.body_exited.is_connected(_on_detection_area_body_exited):
+			detection_area.body_exited.connect(_on_detection_area_body_exited)
 		
 	if attack_hitbox:
-		attack_hitbox.body_entered.connect(_on_attack_hitbox_body_entered)
+		if not attack_hitbox.body_entered.is_connected(_on_attack_hitbox_body_entered):
+			attack_hitbox.body_entered.connect(_on_attack_hitbox_body_entered)
 		hitbox_shape.set_deferred("disabled", true) # Hitbox éteinte par défaut
 
 func _physics_process(delta: float) -> void:
@@ -71,12 +76,21 @@ func take_damage(amount: float, attacker_stats: Stats) -> void:
 	if is_instance_valid(sprite):
 		sprite.modulate = Color.WHITE
 
-# --- MORT ---
+func _spawn_xp_orbs() -> void:
+	if not xp_orb_scene:
+		return
+	for i in xp_orb_count:
+		var orb = xp_orb_scene.instantiate()
+		orb.xp_value = xp_reward / xp_orb_count
+		get_tree().current_scene.add_child(orb)
+		orb.global_position = global_position
+
+
 func _on_stats_died() -> void:
 	print("SIGNAL DIED REÇU ! L'ennemi est mort.")
 	var player = get_tree().get_first_node_in_group("Player")
 	if player and player.stats:
-		player.stats.add_xp(xp_reward)
+		_spawn_xp_orbs()
 	
 	if state_machine and state_machine.current_state:
 		state_machine.current_state.exit()

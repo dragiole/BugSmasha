@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://b1d3oa66xs336"]
 
-[ext_resource type="Script" uid="uid://rtg38pr6dx6v" path="res://scripts/pause_menu.gd" id="1_n54lc"]
-[ext_resource type="PackedScene" uid="uid://do3ruvuh7g8w0" path="res://scenes/menu/option_menu.tscn" id="2_ux7g8"]
+[ext_resource type="Script" uid="uid://rtg38pr6dx6v" path="res://scripts/pause_menu.gd" id="1_d8c1n"]
+[ext_resource type="PackedScene" uid="uid://do3ruvuh7g8w0" path="res://Scenes/menu/option_menu.tscn" id="2_ro44n"]
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=1208205452]
 process_mode = 3
-script = ExtResource("1_n54lc")
+script = ExtResource("1_d8c1n")
 
 [node name="Root" type="Control" parent="." unique_id=1168714523]
 layout_mode = 3
@@ -60,6 +60,6 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Main Menu"
 
-[node name="OptionMenu" parent="Root" unique_id=1677159638 instance=ExtResource("2_ux7g8")]
+[node name="OptionMenu" parent="Root" unique_id=1677159638 instance=ExtResource("2_ro44n")]
 unique_name_in_owner = true
 layout_mode = 1

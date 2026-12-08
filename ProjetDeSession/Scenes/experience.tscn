@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cs2lgwturblh4"]
+
+[ext_resource type="Script" uid="uid://dd3aypk0uel2f" path="res://scripts/experience.gd" id="1_asku2"]
+[ext_resource type="Texture2D" uid="uid://b1gemnrabs0dd" path="res://assets/sprites/yellowlight.png" id="1_mm8qv"]
+
+[node name="Experience" type="Node2D" unique_id=68119785]
+script = ExtResource("1_asku2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1490818529]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("1_mm8qv")
