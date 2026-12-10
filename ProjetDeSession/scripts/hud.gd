@@ -138,14 +138,14 @@ func _update_portal_arrow() -> void:
 		return
 
 	var half := get_viewport().get_visible_rect().size / 2.0
-	var offset := (portal.global_position - camera.get_screen_center_position()) * camera.zoom
+	var _decalage := (portal.global_position - camera.get_screen_center_position()) * camera.zoom
 	var limit := half - Vector2.ONE * PORTAL_ARROW_MARGIN
 
-	if absf(offset.x) <= limit.x and absf(offset.y) <= limit.y:
+	if absf(_decalage.x) <= limit.x and absf(_decalage.y) <= limit.y:
 		_portal_arrow.visible = false
 		return
 
-	var to_edge := minf(limit.x / maxf(absf(offset.x), 0.001), limit.y / maxf(absf(offset.y), 0.001))
+	var to_edge := minf(limit.x / maxf(absf(_decalage.x), 0.001), limit.y / maxf(absf(_decalage.y), 0.001))
 	_portal_arrow.visible = true
-	_portal_arrow.position = half + offset * to_edge
-	_portal_arrow.rotation = offset.angle()
+	_portal_arrow.position = half + _decalage * to_edge
+	_portal_arrow.rotation = _decalage.angle()

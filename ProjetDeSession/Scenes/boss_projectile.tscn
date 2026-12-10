@@ -43,7 +43,7 @@ _data = {
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_n72wn"]
-radius = 14.035668
+radius = 14.0
 
 [node name="BossProjectile" type="CharacterBody2D" unique_id=405684719]
 script = ExtResource("1_5ata3")
@@ -54,6 +54,7 @@ texture = ExtResource("2_4ib4v")
 hframes = 7
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=773243888]
+unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_7dy35")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1386022632]

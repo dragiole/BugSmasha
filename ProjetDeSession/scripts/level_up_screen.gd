@@ -17,7 +17,7 @@ var _confirm_button: Button
 
 func _ready() -> void:
 	layer = 20
-	process_mode = Node.PROCESS_MODE_ALWAYS 
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build_ui()
 	visible = false
 
@@ -36,7 +36,7 @@ func _open_next() -> void:
 	_pending -= 1
 
 	_points_left = POINTS_PER_LEVEL_UP
-	_choices = UpgradeData.generate_choices(_stats.luck, CARD_COUNT)
+	_choices = UpgradeData.generate_choices(_stats.luck, CARD_COUNT, _stats)
 	_counts = []
 	for i in CARD_COUNT:
 		_counts.append(0)
@@ -61,11 +61,18 @@ func _on_confirm() -> void:
 
 
 func _on_plus(index: int) -> void:
-	if _points_left <= 0:
+	if _points_left <= 0 or _would_exceed_max(index):
 		return
 	_counts[index] += 1
 	_points_left -= 1
 	_refresh()
+
+func _would_exceed_max(index: int) -> bool:
+	var stat_id: String = _choices[index]["stat"]
+	var rarity: int = _choices[index]["rarity"]
+	var step := UpgradeData.increment(stat_id, rarity)
+	var value := UpgradeData.current_value(_stats, stat_id) + step * _counts[index]
+	return UpgradeData.is_value_maxed(stat_id, value)
 
 func _on_minus(index: int) -> void:
 	if _counts[index] <= 0:
@@ -99,10 +106,8 @@ func _refresh() -> void:
 		card["total_label"].text = UpgradeData.format_gain(stat_id, step * _counts[i])
 		card["count_label"].text = str(_counts[i])
 		card["minus"].disabled = _counts[i] <= 0
-		card["plus"].disabled = _points_left <= 0
+		card["plus"].disabled = _points_left <= 0 or _would_exceed_max(i)
 		card["style"].border_color = color
-
-# --- Construction de l'interface ---
 
 func _build_ui() -> void:
 	var root := Control.new()

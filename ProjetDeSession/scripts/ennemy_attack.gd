@@ -39,5 +39,5 @@ func physics_update(_delta : float) -> void:
 func exit() -> void:
 	pass
 	
-func handle_inputs(input_event: InputEvent) -> void:
+func handle_inputs(_input_event: InputEvent) -> void:
 	pass

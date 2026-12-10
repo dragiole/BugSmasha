@@ -4,18 +4,23 @@ extends CharacterBody2D
 
 @export var speed := 260.0
 @export var lifetime := 4.0
-@export var droplet_texture: Texture2D 
-@export var trail_color := Color(0.5, 0.85, 0.25) 
+@export var droplet_texture: Texture2D
+@export var trail_color := Color(0.5, 0.85, 0.25)
 
 @export var art_rotation_offset_degrees := 90.0
-@export var radius := 8.0 
+@export var radius := 8.0
 @export var visual_scale := 1.5
+@export var flight_animation := "bossProjectile"
+@export_file("*.tscn") var projectile_scene_path := "res://Scenes/boss_projectile.tscn"
+@export var trail_amount := 8
+@export var trail_offset := 10.0
 
-var dir := 0.0 
+
+var dir := 0.0
 var spawnPos := Vector2.ZERO
 var damage := 10.0
 var shooter: Node2D
-var slime_texture: Texture2D 
+var slime_texture: Texture2D
 
 const SLIME_FRAMES := 7
 const DROPLET_FRAMES := 8
@@ -40,6 +45,7 @@ func setup(direction: Vector2, move_speed: float, dmg: float, life: float, slime
 		droplet_texture = droplets
 
 func _ready() -> void:
+	_load_scene_children_if_missing()
 	global_position = spawnPos
 
 	if shooter:
@@ -63,7 +69,7 @@ func _ready() -> void:
 		_sprite = Sprite2D.new()
 		_sprite.texture = slime_texture
 		_sprite.hframes = SLIME_FRAMES
-		_sprite.frame = 0 # La goutte en vol
+		_sprite.frame = 0
 		_sprite.scale = Vector2.ONE * visual_scale
 		add_child(_sprite)
 		_sprite_built_in_code = true
@@ -74,6 +80,27 @@ func _ready() -> void:
 	_play_flight_animation()
 	if droplet_texture:
 		_build_trail()
+
+func _load_scene_children_if_missing() -> void:
+	if scene_file_path != "" or has_node("AnimationPlayer"):
+		return
+	if not ResourceLoader.exists(projectile_scene_path):
+		return
+	var template := (load(projectile_scene_path) as PackedScene).instantiate()
+	if not droplet_texture and template.get("droplet_texture"):
+		droplet_texture = template.droplet_texture
+	for child in template.get_children():
+		_clear_owner(child)
+		template.remove_child(child)
+		add_child(child)
+	template.free()
+
+
+func _clear_owner(node: Node) -> void:
+	node.owner = null
+	for child in node.get_children():
+		_clear_owner(child)
+
 
 func _physics_process(delta: float) -> void:
 	if _splatting:
@@ -94,9 +121,9 @@ func _physics_process(delta: float) -> void:
 		body.stats.take_damage(damage)
 		_splat()
 	elif body is CharacterBody2D:
-		add_collision_exception_with(body) 
+		add_collision_exception_with(body)
 	else:
-		_splat() 
+		_splat()
 
 func _draw() -> void:
 	if _sprite:
@@ -107,6 +134,9 @@ func _draw() -> void:
 
 func _play_flight_animation() -> void:
 	if not _anim:
+		return
+	if _anim.has_animation(flight_animation):
+		_anim.play(flight_animation)
 		return
 	var to_play := _anim.autoplay
 	if to_play == "":
@@ -121,23 +151,24 @@ func _play_flight_animation() -> void:
 func _build_trail() -> void:
 	_trail = CPUParticles2D.new()
 	_trail.texture = droplet_texture
-	var material := CanvasItemMaterial.new()
-	material.particles_animation = true
-	material.particles_anim_h_frames = DROPLET_FRAMES
-	material.particles_anim_v_frames = 1
-	material.particles_anim_loop = false 
-	_trail.material = material
+	var mat := CanvasItemMaterial.new()
+	mat.particles_animation = true
+	mat.particles_anim_h_frames = DROPLET_FRAMES
+	mat.particles_anim_v_frames = 1
+	mat.particles_anim_loop = false
+	_trail.material = mat
 
-	_trail.local_coords = false 
-	_trail.amount = 10
-	_trail.lifetime = 0.5
+	_trail.local_coords = false
+	_trail.position = -Vector2.RIGHT.rotated(dir) * trail_offset
+	_trail.amount = trail_amount
+	_trail.lifetime = 0.35
 	_trail.gravity = Vector2.ZERO
 	_trail.direction = -Vector2.RIGHT.rotated(dir)
-	_trail.spread = 60.0
-	_trail.initial_velocity_min = 5.0
-	_trail.initial_velocity_max = 25.0
-	_trail.scale_amount_min = 0.8
-	_trail.scale_amount_max = 1.4
+	_trail.spread = 15.0
+	_trail.initial_velocity_min = 10.0
+	_trail.initial_velocity_max = 20.0
+	_trail.scale_amount_min = 0.9
+	_trail.scale_amount_max = 1.3
 	_trail.anim_speed_min = 1.0
 	_trail.anim_speed_max = 1.0
 
@@ -147,7 +178,7 @@ func _build_trail() -> void:
 	ramp.set_color(1, Color(1, 1, 1, 0))
 	_trail.color_ramp = ramp
 
-	_trail.show_behind_parent = true 
+	_trail.show_behind_parent = true
 	add_child(_trail)
 	_trail.emitting = true
 
@@ -172,7 +203,7 @@ func _splat() -> void:
 					_sprite.rotation = 0.0
 				_anim.play(anim_name)
 				_anim.animation_finished.connect(func(_n): queue_free())
-				get_tree().create_timer(2.0).timeout.connect(queue_free) 
+				get_tree().create_timer(2.0).timeout.connect(queue_free)
 				return
 
 	if _sprite and _sprite_built_in_code:

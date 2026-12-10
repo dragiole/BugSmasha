@@ -27,7 +27,7 @@ func update(_delta : float) -> void:
 	if dir != Vector2.ZERO:
 		Transitioned.emit(self, "run")
 
-func physics_update(delta : float) -> void:
+func physics_update(_delta : float) -> void:
 	pass
 
 func exit() -> void:

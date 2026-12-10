@@ -15,10 +15,6 @@ const RARITY_MULTIPLIERS := [1.0, 2.0, 3.0, 5.0]
 
 const RARITY_WEIGHTS := [60.0, 25.0, 10.0, 5.0]
 
-# Chance (luck) : chaque point augmente le poids de tirage des raretés élevées.
-# poids = poids_de_base * (1 + luck * LUCK_FACTOR * indice_de_rareté)
-# (indice : Normal 0, Rare 1, Epic 2, Legendary 3 ; Normal n'est jamais favorisé)
-# Exemple avec luck = 4 : Rare x2, Epic x3, Legendary x4 par rapport au poids de base.
 const LUCK_FACTOR := 0.25
 
 const STATS := {
@@ -27,7 +23,7 @@ const STATS := {
 	"attack_speed": { "name": "Attack speed", "step": 0.1 },
 	"armor": { "name": "Armor", "step": 2.0 },
 	"regen": { "name": "Regen", "step": 0.5 },
-	"crit_chance": { "name": "Crit chance", "step": 0.02, "percent": true },
+	"crit_chance": { "name": "Crit chance", "step": 0.02, "percent": true, "max_value": 1.0 },
 	"crit_dmg": { "name": "Crit damage", "step": 0.1 },
 	"luck": { "name": "Luck", "step": 1.0 },
 	"move_speed": { "name": "Move speed", "step": 5.0, "max_clicks": 2 },
@@ -44,6 +40,17 @@ static func increment(stat_id: String, rarity: int) -> float:
 static func max_clicks(stat_id: String) -> int:
 	return int(STATS[stat_id].get("max_clicks", 3))
 
+static func is_value_maxed(stat_id: String, value: float) -> bool:
+	var info: Dictionary = STATS[stat_id]
+	if not info.has("max_value"):
+		return false
+	return value >= float(info["max_value"]) - 0.0001
+
+static func is_maxed(stats: Stats, stat_id: String) -> bool:
+	if not stats:
+		return false
+	return is_value_maxed(stat_id, current_value(stats, stat_id))
+
 static func roll_rarity(luck: float) -> int:
 	var weights: Array[float] = []
 	var total := 0.0
@@ -59,8 +66,11 @@ static func roll_rarity(luck: float) -> int:
 			return i
 	return Rarity.NORMAL
 
-static func generate_choices(luck: float, count: int = 3) -> Array[Dictionary]:
-	var ids: Array = STATS.keys()
+static func generate_choices(luck: float, count: int = 3, stats: Stats = null) -> Array[Dictionary]:
+	var ids: Array = []
+	for stat_id in STATS.keys():
+		if not is_maxed(stats, stat_id):
+			ids.append(stat_id)
 	ids.shuffle()
 
 	var choices: Array[Dictionary] = []
