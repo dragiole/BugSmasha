@@ -4,7 +4,7 @@ extends CanvasLayer
 @export var bar_height := 24.0
 @export var gap := 8.0
 @export var fill_color := Color(0.78, 0.12, 0.12)
-@export var above_boss := true 
+@export var above_boss := true
 @export var overhead_width := 110.0
 @export var overhead_height := 14.0
 
@@ -46,6 +46,13 @@ func _ready() -> void:
 	if is_instance_valid(_boss) and _boss.stats:
 		_boss.stats.health_changed.connect(_on_health_changed)
 		_update(_boss.stats.current_health, _boss.stats.max_health, false)
+
+	var player := get_tree().get_first_node_in_group("Player")
+	if player and player.has_signal("died"):
+		player.died.connect(_on_player_died)
+
+func _on_player_died() -> void:
+	hide()
 
 func _process(_delta: float) -> void:
 	if not is_instance_valid(_boss):

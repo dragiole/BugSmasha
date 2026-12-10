@@ -290,9 +290,8 @@ player = NodePath("../..")
 script = ExtResource("5_gm5vn")
 player = NodePath("../..")
 
-[node name="Dead" type="Node" parent="StateMachine" unique_id=890448075 node_paths=PackedStringArray("player")]
+[node name="Dead" type="Node" parent="StateMachine" unique_id=890448075]
 script = ExtResource("6_nuyak")
-player = NodePath("../..")
 
 [node name="Attack" type="Node" parent="StateMachine" unique_id=832585445 node_paths=PackedStringArray("player")]
 script = ExtResource("8_40eh0")

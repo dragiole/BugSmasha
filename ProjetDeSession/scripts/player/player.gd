@@ -135,7 +135,7 @@ func _on_stats_died() -> void:
 		anim.play("death")
 		await get_tree().create_timer(anim.get_animation("death").length).timeout
 
-	var game_over = get_tree().current_scene.get_node_or_null("%GameOver")
+	var game_over = _find_game_over()
 	if game_over:
 		game_over.show()
 
@@ -148,6 +148,17 @@ func _on_stats_died() -> void:
 		get_tree().paused = true
 	else:
 		push_error("GameOver introuvable !")
+
+func _find_game_over() -> Node:
+	var scene := get_tree().current_scene
+	if not scene:
+		return null
+	var found := scene.get_node_or_null("%GameOver")
+	if not found:
+		found = get_tree().get_first_node_in_group("GameOver")
+	if not found:
+		found = scene.find_child("GameOver", true, false)
+	return found
 
 func _on_health_changed(current: float, _max_hp: float) -> void:
 	current = max(current, 0.0)

@@ -5,6 +5,7 @@ extends CharacterBody2D
 @export var point_value: int = 10
 @export var attack_range := 40.0
 @export var attack_cooldown := 1.5
+@export var corpse_z_index := -1
 
 @export_group("Orbes d'XP (optionnel)")
 @export var xp_orb_scene: PackedScene
@@ -102,6 +103,8 @@ func _on_detection_area_body_exited(_body: Node2D) -> void:
 	pass
 
 func set_hitbox_active(active: bool) -> void:
+	if _death_handled:
+		active = false
 	hitbox_shape.set_deferred("disabled", not active)
 
 func _on_attack_hitbox_body_entered(body: Node2D) -> void:
@@ -128,6 +131,8 @@ func _on_stats_died() -> void:
 	if _death_handled:
 		return
 	_death_handled = true
+	_disable_collisions()
+	z_index = corpse_z_index
 
 	var reward := xp_reward * (rare_xp_multiplier if is_rare else 1.0)
 	var points := int(round(point_value * (rare_points_multiplier if is_rare else 1.0)))
@@ -150,6 +155,22 @@ func _on_stats_died() -> void:
 			queue_free()
 	else:
 		queue_free()
+
+func _disable_collisions() -> void:
+	collision_layer = 0
+	collision_mask = 0
+	_disable_shapes_in(self)
+
+
+func _disable_shapes_in(node: Node) -> void:
+	for child in node.get_children():
+		if child is CollisionShape2D or child is CollisionPolygon2D:
+			child.set_deferred("disabled", true)
+		elif child is Area2D:
+			child.set_deferred("monitoring", false)
+			child.set_deferred("monitorable", false)
+			_disable_shapes_in(child)
+
 
 func _spawn_xp_orbs(total_xp: float) -> void:
 	for i in xp_orb_count:

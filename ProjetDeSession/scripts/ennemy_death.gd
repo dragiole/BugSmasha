@@ -7,16 +7,15 @@ var anim_player : AnimationPlayer
 func enter() -> void:
 	player.is_dead = true
 	player.velocity = Vector2.ZERO
-	
+
 	if not anim_player:
 		anim_player = player.get_animation_player()
-		
+
 	if anim_player:
-		anim_player.play("deathDown") 
-		
-	# Attendre 5 secondes puis disparaître
+		anim_player.play("deathDown")
+
 	await get_tree().create_timer(5.0).timeout
-	
+
 	if is_instance_valid(player):
 		player.queue_free()
 
