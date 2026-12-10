@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_8c6kq")
 base_max_health = 10.0
+base_armor = 1.0
 base_regen = 0.0
 base_crit_chance = 0.0
 base_projectile_count = 0
