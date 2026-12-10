@@ -3,7 +3,7 @@ extends CanvasLayer
 
 @export var victory_sound: AudioStream
 const DEFAULT_VICTORY_SOUND := "res://audio/sfx/253177__suntemple__retro-accomplished-sfx.wav"
-@export_file("*.tscn") var main_menu_scene := "res://scenes/menu/MainMenu.tscn"
+@export_file("*.tscn") var main_menu_scene := "res://Scenes/menu/MainMenu.tscn"
 
 var _title: Label
 var _stats_label: Label

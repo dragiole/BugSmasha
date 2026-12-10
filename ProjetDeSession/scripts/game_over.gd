@@ -89,4 +89,4 @@ func _go_to_main_menu() -> void:
 	if _music:
 		_music.stop()
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://scenes/menu/MainMenu.tscn")
+	get_tree().change_scene_to_file("res://Scenes/menu/MainMenu.tscn")
