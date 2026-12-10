@@ -14,18 +14,14 @@ func enter() -> void:
 		anim_player.play("idle")
 	
 	player.velocity = Vector2.ZERO
-	idle_timer = randf_range(1.0, 3.0) # Temps d'attente aléatoireS
+	idle_timer = randf_range(1.0, 3.0)
 
-func update(delta : float) -> void:
+func update(_delta : float) -> void:
 	if player.target != null:
 		Transitioned.emit(self, "move")
 		return
 
-	idle_timer -= delta
-	if idle_timer <= 0:
-		Transitioned.emit(self, "wander")
-
-func physics_update(delta : float) -> void:
+func physics_update(_delta : float) -> void:
 	pass
 func exit() -> void:
 	pass

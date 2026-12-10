@@ -82,13 +82,13 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_vo2e6")
 text = "Options"
 
-[node name="TutorialButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1812294665]
+[node name="InstructionButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1812294665]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_n72wn")
-text = "Tutorial"
+text = "Instruction"
 
 [node name="ExitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=450881392]
 unique_name_in_owner = true

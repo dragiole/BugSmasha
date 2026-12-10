@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://nusqupl8fq2f"]
+
+[ext_resource type="Script" uid="uid://ceusyp3yrkutj" path="res://scripts/boss/boss_projectile.gd" id="1_5ata3"]
+[ext_resource type="Texture2D" uid="uid://5d1wcb085or3" path="res://assets/VFX/slime_splat_32_32x32_7f.png" id="2_4ib4v"]
+[ext_resource type="Texture2D" uid="uid://dfis82lsgkdeh" path="res://assets/VFX/droplets_32_32x32_8f.png" id="2_6mb40"]
+
+[sub_resource type="Animation" id="Animation_6mb40"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_bgus1"]
+resource_name = "bossProjectile"
+length = 0.6
+step = 0.086
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.086, 0.172, 0.25800002, 0.344, 0.42999998, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7dy35"]
+_data = {
+&"RESET": SubResource("Animation_6mb40"),
+&"bossProjectile": SubResource("Animation_bgus1")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n72wn"]
+radius = 14.035668
+
+[node name="BossProjectile" type="CharacterBody2D" unique_id=405684719]
+script = ExtResource("1_5ata3")
+droplet_texture = ExtResource("2_6mb40")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=225965847]
+texture = ExtResource("2_4ib4v")
+hframes = 7
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=773243888]
+libraries/ = SubResource("AnimationLibrary_7dy35")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1386022632]
+position = Vector2(2, 3)
+shape = SubResource("CircleShape2D_n72wn")

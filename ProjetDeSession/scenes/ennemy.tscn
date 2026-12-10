@@ -9,7 +9,6 @@
 [ext_resource type="Script" uid="uid://dga4vu037h6k8" path="res://scripts/ennemy_move.gd" id="5_gm5vn"]
 [ext_resource type="Script" uid="uid://dl2s6u20fd6e6" path="res://scripts/ennemy_death.gd" id="6_nuyak"]
 [ext_resource type="Script" uid="uid://bos286kwdqe6l" path="res://scripts/ennemy_attack.gd" id="8_40eh0"]
-[ext_resource type="Script" uid="uid://1otmaah3cet1" path="res://scripts/ennemy_wander.gd" id="9_svqgc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n72wn"]
 size = Vector2(19, 13)
@@ -283,20 +282,21 @@ script = ExtResource("3_40eh0")
 initial_state = NodePath("Idle")
 actor = NodePath("..")
 
-[node name="Idle" type="Node" parent="StateMachine" unique_id=167351545]
+[node name="Idle" type="Node" parent="StateMachine" unique_id=167351545 node_paths=PackedStringArray("player")]
 script = ExtResource("4_svqgc")
+player = NodePath("../..")
 
-[node name="Move" type="Node" parent="StateMachine" unique_id=2108037377]
+[node name="Move" type="Node" parent="StateMachine" unique_id=2108037377 node_paths=PackedStringArray("player")]
 script = ExtResource("5_gm5vn")
+player = NodePath("../..")
 
-[node name="Dead" type="Node" parent="StateMachine" unique_id=890448075]
+[node name="Dead" type="Node" parent="StateMachine" unique_id=890448075 node_paths=PackedStringArray("player")]
 script = ExtResource("6_nuyak")
+player = NodePath("../..")
 
-[node name="Attack" type="Node" parent="StateMachine" unique_id=832585445]
+[node name="Attack" type="Node" parent="StateMachine" unique_id=832585445 node_paths=PackedStringArray("player")]
 script = ExtResource("8_40eh0")
-
-[node name="Wander" type="Node" parent="StateMachine" unique_id=148776449]
-script = ExtResource("9_svqgc")
+player = NodePath("../..")
 
 [node name="FloorRay" type="RayCast2D" parent="." unique_id=981299387]
 

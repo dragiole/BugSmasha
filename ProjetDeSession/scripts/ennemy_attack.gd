@@ -1,13 +1,13 @@
 class_name EnemyAttack
 extends BaseState
 
-@export var player : CharacterBody2D # l'ennemi
+@export var player : CharacterBody2D 
 var timer := 0.0
 
 func enter() -> void:
 	player.velocity = Vector2.ZERO
 	player.get_animation_player().play("idle")
-	timer = 0.2 # petit délai avant le premier coup
+	timer = 0.2
 
 func update(delta : float) -> void:
 	if not is_instance_valid(player.target):

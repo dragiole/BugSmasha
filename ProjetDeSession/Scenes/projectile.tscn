@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://mcm6icmn8ms6"]
 
-[ext_resource type="Script" uid="uid://dnrrfib4pxdvd" path="res://scripts/projectile.gd" id="1_yr2qt"]
-[ext_resource type="Texture2D" uid="uid://8jlfikvm305u" path="res://assets/SpriteSheet/steam_vent_loop_32_32x32_sheet_6cols.png" id="2_tl4hk"]
+[ext_resource type="Script" uid="uid://dnrrfib4pxdvd" path="res://scripts/player/projectile.gd" id="1_yr2qt"]
+[ext_resource type="Texture2D" uid="uid://8jlfikvm305u" path="res://assets/VFX/steam_vent_loop_32_32x32_sheet_6cols.png" id="2_tl4hk"]
 
 [sub_resource type="Animation" id="Animation_6q2a6"]
 length = 0.001

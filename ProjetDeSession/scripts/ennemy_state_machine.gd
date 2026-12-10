@@ -1,7 +1,7 @@
 extends Node
 
 @export var initial_state : BaseState
-@export var actor : CharacterBody2D # Glissez le nœud "Ennemy" ici
+@export var actor : CharacterBody2D 
 
 var current_state : BaseState
 var states : Dictionary = {}
@@ -13,7 +13,6 @@ func _ready() -> void:
 		push_error("ERREUR : La case 'Actor' est vide dans l'Inspecteur de la StateMachine !")
 		return
 	
-	# Attendre que l'ennemi ait initialisé ses variables @onready
 	if not actor.is_node_ready():
 		await actor.ready
 	

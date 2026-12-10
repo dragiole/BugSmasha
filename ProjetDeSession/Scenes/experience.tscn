@@ -2,10 +2,29 @@
 
 [ext_resource type="Script" uid="uid://dd3aypk0uel2f" path="res://scripts/experience.gd" id="1_asku2"]
 [ext_resource type="Texture2D" uid="uid://b1gemnrabs0dd" path="res://assets/sprites/yellowlight.png" id="1_mm8qv"]
+[ext_resource type="Texture2D" uid="uid://b01l4of1bmoey" path="res://assets/VFX/star_burst_32_32x32_8f.png" id="3_asku2"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_n72wn"]
+blend_mode = 1
+particles_animation = true
+particles_anim_h_frames = 8
+particles_anim_v_frames = 1
+particles_anim_loop = true
 
 [node name="Experience" type="Node2D" unique_id=68119785]
 script = ExtResource("1_asku2")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1490818529]
-scale = Vector2(0.04, 0.04)
+scale = Vector2(0.02, 0.02)
 texture = ExtResource("1_mm8qv")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1204176075]
+unique_name_in_owner = true
+material = SubResource("CanvasItemMaterial_n72wn")
+amount = 2
+texture = ExtResource("3_asku2")
+lifetime = 0.5
+gravity = Vector2(0, 0)
+scale_amount_min = 0.3
+anim_speed_min = 1.0
+anim_speed_max = 1.0

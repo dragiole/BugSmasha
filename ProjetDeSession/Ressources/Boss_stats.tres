@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Stats" format=3 uid="uid://b5y8uktqfe0ty"]
+
+[ext_resource type="Script" uid="uid://dy16gkdy28bys" path="res://scripts/stats.gd" id="1_s06pn"]
+
+[resource]
+script = ExtResource("1_s06pn")
+base_max_health = 1000.0
+base_armor = 5.0
+base_attack_dmg = 50.0
+base_regen = 0.0
+base_crit_chance = 0.0
+metadata/_custom_type_script = "uid://dy16gkdy28bys"

@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://bahx7d1purwg8"]
+
+[ext_resource type="Script" uid="uid://cse1a5qunkkct" path="res://scripts/boss/boss.gd" id="1_yq25j"]
+[ext_resource type="Texture2D" uid="uid://biifydmvxhekq" path="res://assets/SpriteSheet/Bumble Bee Sprite Sheet.png" id="2_cxrok"]
+[ext_resource type="Resource" uid="uid://b5y8uktqfe0ty" path="res://Ressources/Boss_stats.tres" id="2_lel8w"]
+[ext_resource type="Texture2D" uid="uid://dwhjtqk3gq4xu" path="res://assets/VFX/death_poof_32_32x32_8f.png" id="4_lel8w"]
+[ext_resource type="Texture2D" uid="uid://d2unsmdwtkeo5" path="res://assets/VFX/soul_rise_32_32x32_12f.png" id="5_6xjeg"]
+[ext_resource type="Script" uid="uid://b0dcd36mtb023" path="res://scripts/ennemy_state_machine.gd" id="5_lel8w"]
+[ext_resource type="Script" uid="uid://d2om7vvta8rry" path="res://scripts/boss/boss_idle.gd" id="8_lel8w"]
+[ext_resource type="Script" uid="uid://dbg762axtfnay" path="res://scripts/boss/boss_charge.gd" id="9_lel8w"]
+[ext_resource type="Script" uid="uid://dxyrb7w4fskof" path="res://scripts/boss/boss_dead.gd" id="9_odcco"]
+[ext_resource type="Script" uid="uid://ciigqx6kp42a0" path="res://scripts/boss/boss_shoot.gd" id="10_lel8w"]
+[ext_resource type="Script" uid="uid://dvvkuwmyga7al" path="res://scripts/boss/boss_move.gd" id="10_q76ad"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7yui6"]
+radius = 12.010412
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xs3rm"]
+radius = 16.03122
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_40eh0"]
+radius = 124.50401
+
+[sub_resource type="Animation" id="Animation_wwfse"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_mh6p8"]
+resource_name = "idle"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_ukjjc"]
+resource_name = "moveDown"
+length = 0.5714286
+step = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45000002),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [12, 13, 14, 15]
+}
+
+[sub_resource type="Animation" id="Animation_cxrok"]
+resource_name = "moveLat"
+length = 0.6
+step = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_n725y"]
+resource_name = "moveUp"
+length = 0.6
+step = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [8, 9, 10, 11]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ukjjc"]
+_data = {
+&"RESET": SubResource("Animation_wwfse"),
+&"idle": SubResource("Animation_mh6p8"),
+&"moveDown": SubResource("Animation_ukjjc"),
+&"moveLat": SubResource("Animation_cxrok"),
+&"moveUp": SubResource("Animation_n725y")
+}
+
+[node name="Boss" type="CharacterBody2D" unique_id=1103855628]
+script = ExtResource("1_yq25j")
+stats = ExtResource("2_lel8w")
+poof_texture = ExtResource("4_lel8w")
+soul_texture = ExtResource("5_6xjeg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=972063859]
+position = Vector2(0, -0.19999924)
+scale = Vector2(3, 3.06)
+texture = ExtResource("2_cxrok")
+hframes = 4
+vframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1646813705]
+position = Vector2(0, -1.5)
+shape = SubResource("CircleShape2D_7yui6")
+
+[node name="AttackHitbox" type="Area2D" parent="." unique_id=2074622467]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=2095100897]
+position = Vector2(0, -1)
+shape = SubResource("CircleShape2D_xs3rm")
+disabled = true
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1788493048]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1852810890]
+position = Vector2(-5.9604645e-08, 5.9604645e-08)
+scale = Vector2(0.4, 0.4)
+shape = SubResource("CircleShape2D_40eh0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=130183627]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_ukjjc")
+
+[node name="StateMachine" type="Node" parent="." unique_id=2085448526 node_paths=PackedStringArray("initial_state", "actor")]
+script = ExtResource("5_lel8w")
+initial_state = NodePath("Idle")
+actor = NodePath("..")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=167351545]
+script = ExtResource("8_lel8w")
+
+[node name="Charge" type="Node" parent="StateMachine" unique_id=2108037377]
+script = ExtResource("9_lel8w")
+
+[node name="Shoot" type="Node" parent="StateMachine" unique_id=832585445]
+script = ExtResource("10_lel8w")
+
+[node name="Dead" type="Node" parent="StateMachine" unique_id=1974005508]
+script = ExtResource("9_odcco")
+
+[node name="Move" type="Node" parent="StateMachine" unique_id=1328352506]
+script = ExtResource("10_q76ad")
+
+[node name="FloorRay" type="RayCast2D" parent="." unique_id=981299387]
+
+[connection signal="body_entered" from="AttackHitbox" to="." method="_on_attack_hitbox_body_entered"]
+[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]

@@ -12,7 +12,6 @@ func enter() -> void:
 		anim_player = player.get_animation_player()
 		
 	if anim_player:
-		# Choisissez l'animation de mort (ou laissez "idle" si vous n'en avez pas)
 		anim_player.play("deathDown") 
 		
 	# Attendre 5 secondes puis disparaître
@@ -21,10 +20,10 @@ func enter() -> void:
 	if is_instance_valid(player):
 		player.queue_free()
 
-func update(delta : float) -> void:
+func update(_delta : float) -> void:
 	pass
 
-func physics_update(delta : float) -> void:
+func physics_update(_delta : float) -> void:
 	pass
 
 func exit() -> void:

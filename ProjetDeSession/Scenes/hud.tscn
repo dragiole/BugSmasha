@@ -8,8 +8,15 @@ script = ExtResource("1_e0onf")
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1844288760]
 offset_right = 40.0
 offset_bottom = 40.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
 
-[node name="HealthBar" type="ProgressBar" parent="MarginContainer" unique_id=529146319]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=246888928]
+layout_mode = 2
+
+[node name="HealthBar" type="ProgressBar" parent="MarginContainer/VBoxContainer" unique_id=529146319]
 unique_name_in_owner = true
 modulate = Color(18.892157, 0, 0, 1)
 self_modulate = Color(18.892157, 18.892157, 18.892157, 1)
@@ -20,7 +27,7 @@ rounded = true
 show_percentage = false
 metadata/_edit_use_anchors_ = true
 
-[node name="HealthLabel" type="Label" parent="MarginContainer/HealthBar" unique_id=192049430]
+[node name="HealthLabel" type="Label" parent="MarginContainer/VBoxContainer/HealthBar" unique_id=192049430]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 69.0
@@ -30,6 +37,12 @@ offset_bottom = 25.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 horizontal_alignment = 1
+
+[node name="AttackBar" type="ProgressBar" parent="MarginContainer/VBoxContainer" unique_id=1941826592]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 8)
+layout_mode = 2
+show_percentage = false
 
 [node name="TimerLabel" type="Label" parent="." unique_id=1135290570]
 unique_name_in_owner = true
@@ -43,6 +56,7 @@ grow_horizontal = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="MarginContainer2" type="MarginContainer" parent="." unique_id=1072340553]
+custom_minimum_size = Vector2(0, 14)
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
@@ -50,10 +64,15 @@ anchor_bottom = 1.0
 offset_top = -27.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
 
 [node name="XpBar" type="ProgressBar" parent="MarginContainer2" unique_id=999131926]
 unique_name_in_owner = true
 layout_mode = 2
+show_percentage = false
 
 [node name="LevelLabel" type="Label" parent="MarginContainer2/XpBar" unique_id=1475009742]
 unique_name_in_owner = true

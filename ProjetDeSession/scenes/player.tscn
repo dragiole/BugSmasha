@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://d4gk6wksk2b8v"]
 
-[ext_resource type="Script" uid="uid://j331qfxl3xov" path="res://scripts/player.gd" id="1_f1ek2"]
+[ext_resource type="Script" uid="uid://j331qfxl3xov" path="res://scripts/player/player.gd" id="1_f1ek2"]
 [ext_resource type="PackedScene" uid="uid://mcm6icmn8ms6" path="res://Scenes/projectile.tscn" id="2_gymyn"]
 [ext_resource type="Resource" uid="uid://ct3cqsdvkr37h" path="res://Ressources/PlayerStats.tres" id="2_tx1dd"]
 [ext_resource type="Texture2D" uid="uid://htntn5h8l7kq" path="res://assets/SpriteSheet/shovel.png" id="3_gymyn"]
 [ext_resource type="Script" uid="uid://un4ytt5ssn40" path="res://scripts/state_machine.gd" id="4_pu2lt"]
-[ext_resource type="Script" uid="uid://cu61qgagdjqs2" path="res://scripts/run.gd" id="5_ukyrk"]
-[ext_resource type="Script" uid="uid://36h7s52imjq6" path="res://scripts/idle.gd" id="6_7dp3o"]
-[ext_resource type="Script" uid="uid://4qnk7dch8xxl" path="res://scripts/death.gd" id="7_h4iuc"]
-[ext_resource type="Script" uid="uid://bpnubsthjgup6" path="res://scripts/dodge.gd" id="8_fd4e3"]
-[ext_resource type="Script" uid="uid://c4caak5tkonx7" path="res://scripts/attack.gd" id="9_qqcod"]
+[ext_resource type="Script" uid="uid://cu61qgagdjqs2" path="res://scripts/player/run.gd" id="5_ukyrk"]
+[ext_resource type="Script" uid="uid://36h7s52imjq6" path="res://scripts/player/idle.gd" id="6_7dp3o"]
+[ext_resource type="Script" uid="uid://4qnk7dch8xxl" path="res://scripts/player/death.gd" id="7_h4iuc"]
+[ext_resource type="Script" uid="uid://bpnubsthjgup6" path="res://scripts/player/dodge.gd" id="8_fd4e3"]
+[ext_resource type="Script" uid="uid://c4caak5tkonx7" path="res://scripts/player/attack.gd" id="9_qqcod"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n72wn"]
 size = Vector2(16, 27)
@@ -207,6 +207,7 @@ _data = {
 position = Vector2(-9, -9)
 script = ExtResource("1_f1ek2")
 projectile = ExtResource("2_gymyn")
+projectile_spawn_height = Vector2(10, 15)
 stats = ExtResource("2_tx1dd")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=637024521]

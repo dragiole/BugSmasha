@@ -4,4 +4,6 @@
 
 [resource]
 script = ExtResource("1_51qr5")
+base_armor = 1.0
+base_crit_chance = 0.1
 metadata/_custom_type_script = "uid://dy16gkdy28bys"

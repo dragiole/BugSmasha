@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://rrg4a2ld3kqg"]
+
+[ext_resource type="Texture2D" uid="uid://d0nkanwpyvh03" path="res://assets/SpriteSheet/PORTAL BLUE-Sheet.png" id="1_yuxgo"]
+
+[sub_resource type="Animation" id="Animation_1yk5e"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_l1t4l"]
+resource_name = "portail"
+length = 0.6
+loop_mode = 1
+step = 0.086
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.086, 0.172, 0.25800002, 0.344, 0.42999998, 0.51600003, 0.5833333, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wn8es"]
+_data = {
+&"RESET": SubResource("Animation_1yk5e"),
+&"portail": SubResource("Animation_l1t4l")
+}
+
+[node name="Portail" type="Node2D" unique_id=1948104750]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=778452343]
+texture = ExtResource("1_yuxgo")
+hframes = 8
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1490334096]
+libraries/ = SubResource("AnimationLibrary_wn8es")
